@@ -401,8 +401,9 @@ button {
   gap: 1rem;
 }
 
-/* Theme Variant Picker */
+/* Theme Variant Picker (Compact Hover Expand) */
 .theme-selector {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -410,11 +411,23 @@ button {
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-sm);
   padding: 0.2rem;
+  max-width: 36px;
+  overflow: hidden;
+  transition: max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.theme-selector:hover,
+.theme-selector:focus-within {
+  max-width: 160px;
+  border-color: var(--brand-leaf-vibrant);
+  box-shadow: var(--shadow-sm);
 }
 
 .theme-btn {
   width: 28px;
   height: 28px;
+  min-width: 28px;
   border-radius: var(--radius-xs);
   display: flex;
   align-items: center;
@@ -422,14 +435,18 @@ button {
   font-size: 0.85rem;
   color: var(--text-muted);
   transition: all var(--transition-fast);
+  opacity: 0.5;
 }
 
 .theme-btn:hover {
+  opacity: 1;
   color: var(--text-main);
   background-color: var(--bg-surface-high);
 }
 
 .theme-btn.active {
+  order: -1;
+  opacity: 1;
   background-color: var(--brand-primary);
   color: var(--text-inverse);
 }
@@ -1408,17 +1425,69 @@ button {
   border-radius: var(--radius-full);
 }
 
+.pricing-category {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-leaf-vibrant);
+  margin-bottom: 0.25rem;
+}
+
 .pricing-title {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 0.5rem;
+}
+
+.pricing-price-box {
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pricing-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+}
+
+.pricing-currency {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: var(--font-display);
+}
+
+.pricing-amount {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+  font-family: var(--font-display);
+}
+
+.pricing-unit {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.pricing-subtext {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
 }
 
 .pricing-desc {
   font-size: 0.9375rem;
   color: var(--text-muted);
   margin-bottom: 1.5rem;
+  line-height: 1.5;
 }
 
 .pricing-features {
@@ -1432,16 +1501,61 @@ button {
 
 .pricing-feature-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
   font-size: 0.9375rem;
   color: var(--text-main);
+  line-height: 1.4;
 }
 
 .check-icon {
   color: var(--brand-leaf-vibrant);
   font-size: 1.1rem;
   flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* Pricing Breakdown & Details Grid */
+.pricing-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  padding: 2.25rem 2rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 768px) {
+  .pricing-details-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pricing-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pricing-detail-icon {
+  font-size: 1.5rem;
+  color: var(--brand-leaf-vibrant);
+  margin-bottom: 0.25rem;
+}
+
+.pricing-detail-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.pricing-detail-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
 /* ==========================================================================
@@ -1665,4 +1779,32 @@ dialog::backdrop {
 @keyframes slideInToast {
   from { transform: translateY(100%); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+/* 3D Model Showpiece Section */
+.three-d-section {
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.three-d-iframe-wrapper {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-md);
+  background-color: var(--card-bg);
+}
+
+.three-d-iframe {
+  width: 100%;
+  height: 600px;
+  border: none;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .three-d-iframe {
+    height: 450px;
+  }
 }

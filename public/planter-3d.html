@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunfront Planter Block Wall – 3D Showpiece</title>
+<style>
+:root{--a:#e3f1d6;--b:#c9e3f0;--fg:#1c3a29;--card:rgba(255,255,255,.85);--on:#4f9a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--a:#182a1e;--b:#0e1b2a;--fg:#e4f2e4;--card:rgba(18,30,24,.85)}}
+:root[data-theme="dark"]{--a:#182a1e;--b:#0e1b2a;--fg:#e4f2e4;--card:rgba(18,30,24,.85)}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:linear-gradient(180deg,var(--b),var(--a));color:var(--fg);font-family:Georgia,'Times New Roman',serif}
+canvas{display:block;touch-action:none;cursor:grab}
+.card{position:absolute;background:var(--card);border-radius:14px;padding:12px 16px}
+#t{top:14px;left:14px;max-width:min(78vw,350px)}
+#t h1{font-size:1.5rem;margin:0 0 4px;line-height:1.1}
+#t p{margin:0;font-size:.85rem;opacity:.85;font-family:system-ui,sans-serif}
+#c{bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:94vw;font-family:system-ui,sans-serif}
+button{font:inherit;font-size:.85rem;padding:8px 13px;border-radius:999px;border:1.5px solid var(--on);background:transparent;color:var(--fg);cursor:pointer}
+button.on{background:var(--on);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+label{display:flex;align-items:center;gap:6px;font-size:.85rem}
+input{accent-color:var(--on)}
+</style></head><body>
+<div class="card" id="t"><h1>Planter Block Wall</h1><p id="s"></p></div>
+<div class="card" id="c">
+<button id="bR" class="on">Auto-rotate</button><button id="bW" class="on">Water flow</button><button id="bX">X-ray rebar</button>
+<label>Layers apart <input id="ex" type="range" min="0" max="1" step="0.01" value="0" aria-label="Separate layers"></label>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.shadowMap.enabled=true;document.body.prepend(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,200);
+S.add(new THREE.HemisphereLight(0xffffff,0x7a9a66,.95));
+const L=new THREE.DirectionalLight(0xffffff,.9);L.position.set(8,16,14);L.castShadow=true;L.shadow.mapSize.set(2048,2048);
+Object.assign(L.shadow.camera,{left:-16,right:16,top:14,bottom:-6});S.add(L);
+const M=(c,r=.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const conc=M(0xc4c2ba,.95),soil=M(0x4a3222),cu=M(0xc47a45,.4),steel=M(0x555b60,.5),
+leaf=[M(0x5cae2e),M(0x3f8f2a),M(0x8cc63f)],flw=[M(0xff5a36),M(0xf25da8),M(0xffd23f),M(0xffffff)];
+const box=(w,h,d,m,x,y,z,p)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const lg=new THREE.SphereGeometry(1,8,6),fg=new THREE.SphereGeometry(.09,8,6),sg=new THREE.CylinderGeometry(.012,.012,1,4);
+function plants(g){
+ for(let k=0;k<9;k++){const y=.6+rnd()*1;const l=new THREE.Mesh(lg,leaf[k%3]);l.scale.set(.15,.05,.25);
+  l.position.set((rnd()-.5)*1.1,y,(rnd()-.5)*.5);l.rotation.set(rnd()*1.2-.2,rnd()*3,rnd()*1.2);l.castShadow=true;g.add(l)}
+ const s=new THREE.Mesh(sg,leaf[1]);s.scale.y=1.2;s.position.set((rnd()-.5)*.6,1.05,0);g.add(s);
+ for(let k=0;k<3;k++){const l=new THREE.Mesh(lg,leaf[k%3]);l.scale.set(.13,.05,.22);l.position.set(-.5+rnd()*1,.9-k*.12,.5+rnd()*.06);l.rotation.set(.9,rnd()*3,0);g.add(l)}
+ if(rnd()<.45)for(let k=0;k<3;k++){const f=new THREE.Mesh(fg,flw[Math.floor(rnd()*4)]);f.position.set((rnd()-.5)*.9,1.3+rnd()*.5,(rnd()-.5)*.3);g.add(f)}
+}
+function tray(x,g){const t=new THREE.Group();t.position.set(x,0,0);
+ box(2,.3,1,conc,0,.15,0,t);box(2,1,.2,conc,0,.5,.4,t);box(2,1,.2,conc,0,.5,-.4,t);
+ box(.4,1,.6,conc,-.8,.5,0,t);box(.4,1,.6,conc,.8,.5,0,t);box(1.2,.2,.6,soil,0,.4,0,t);plants(t);g.add(t)}
+const NL=7,layers=[];let nb=0,np=0;
+for(let i=0;i<NL;i++){const g=new THREE.Group();g.position.x=-8;
+ if(i%2==0)for(let k=0;k<5;k++){tray(3.5*k+1,g);nb++}
+ else{for(let k=0;k<4;k++){tray(2.75+3.5*k,g);nb++}box(.34,1,1,conc,1.58,.5,0,g);box(.34,1,1,conc,14.42,.5,0,g);np+=2}
+ S.add(g);layers.push(g)}
+$('s').textContent='Open lattice wall: '+nb+' planter blocks and '+np+' props on a 6-inch module, about 8 ft × 3.5 ft. Each block holds soil and plants; you can see straight through the wall.';
+const cap=new THREE.Group();S.add(cap);
+box(16.6,.3,.3,conc,0,.15,-.35,cap);
+const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,17.4,12),cu);pipe.rotation.z=Math.PI/2;pipe.position.set(-.4,.38,-.3);cap.add(pipe);
+const rebar=new THREE.Group();
+for(let k=0;k<8;k++)for(const z of[-.2,.2]){const r=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,NL+.4,6),steel);r.position.set(1.875+1.75*k*1+(k%2?0:0)-8+(k>0?0:0),(NL+.4)/2,z);rebar.add(r)}
+rebar.children.forEach((r,i)=>{const k=i>>1;r.position.x=[1.875,3.625,5.375,7.125,8.875,10.625,12.375,14.125][k]-8});
+S.add(rebar);
+const gut=new THREE.Group();S.add(gut);box(16.6,.3,1.2,M(0x8e9294),0,-.15,0,gut);
+const dp=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,3,10),M(0x2b2f33));dp.rotation.z=Math.PI/2;dp.position.set(9.9,-.15,0);gut.add(dp);
+const fl=new THREE.Mesh(new THREE.CircleGeometry(30,64),M(0xa9c98f,1));fl.rotation.x=-Math.PI/2;fl.position.y=-.31;fl.receiveShadow=true;S.add(fl);
+const segs=[];
+for(let j=0;j<NL;j++){if(j%2==0)for(let k=0;k<5;k++)segs.push({x:3.5*k+1-8,a:j==6?7.35:j+2,b:j+.5});
+ else for(let k=0;k<4;k++)segs.push({x:2.75+3.5*k-8,a:j==5?7.35:j+2,b:j+.5})}
+const N=segs.length*2,pos=new Float32Array(N*3),ph=[];
+for(let i=0;i<N;i++){pos[i*3]=segs[i>>1].x;pos[i*3+2]=-.12;ph.push(rnd())}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const drops=new THREE.Points(pg,new THREE.PointsMaterial({color:0x35a7ff,size:.2,transparent:true,opacity:.9}));drops.frustumCulled=false;S.add(drops);
+let th=.55,phi=1.32,rad=27,auto=true,water=true,drag=false,px=0,py=0,ex=0;
+const tg=new THREE.Vector3(0,3.6,0),cv=R.domElement;
+cv.addEventListener('pointerdown',e=>{drag=true;auto=false;$('bR').classList.remove('on');px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointerup',()=>drag=false);
+cv.addEventListener('pointermove',e=>{if(!drag)return;th-=(e.clientX-px)*.006;phi=Math.min(1.75,Math.max(.5,phi-(e.clientY-py)*.006));px=e.clientX;py=e.clientY});
+cv.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(45,Math.max(8,rad*(1+e.deltaY*.001)))},{passive:false});
+$('bR').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto)};
+$('bW').onclick=e=>{water=!water;e.target.classList.toggle('on',water)};
+$('bX').onclick=e=>{const x=e.target.classList.toggle('on');conc.transparent=x;conc.opacity=x?.22:1;conc.depthWrite=!x;conc.needsUpdate=true};
+$('ex').oninput=e=>ex=+e.target.value;
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){auto=false;$('bR').classList.remove('on')}
+let t0=0;
+function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-t0)/1000,.05);t0=t;
+ if(auto)th+=dt*.25;
+ C.position.set(tg.x+rad*Math.sin(phi)*Math.sin(th),tg.y+rad*Math.cos(phi),tg.z+rad*Math.sin(phi)*Math.cos(th));C.lookAt(tg);
+ const s=1+ex*1.2;layers.forEach((g,i)=>g.position.y=i*s);cap.position.y=NL*s;
+ rebar.visible=ex<.05;drops.visible=water&&ex<.05;
+ if(drops.visible){const a=pg.attributes.position;for(let i=0;i<N;i++){ph[i]=(ph[i]+dt*.55)%1;const g=segs[i>>1];a.array[i*3+1]=g.a-ph[i]*(g.a-g.b)}a.needsUpdate=true}
+ R.render(S,C)}
+loop(0);
+})();
+</script></body></html>

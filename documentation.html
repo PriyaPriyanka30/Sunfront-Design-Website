@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="forest-graphite">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Documentation | Sunfront Design - Planter Block Wall System</title>
+  <meta name="description" content="Official technical documentation, specifications, build steps, irrigation engineering, and products for Sunfront Design Planter Block Wall System.">
+  
+  <!-- Fonts: Hanken Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    .doc-page {
+      padding: 3rem 0 5rem;
+      background-color: var(--bg-primary);
+    }
+    .doc-paper {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 3.5rem 3rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .doc-header-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--border-medium);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .doc-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 0.5rem;
+    }
+    .doc-subtitle {
+      font-size: 1.1rem;
+      color: var(--brand-leaf-vibrant);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+    .doc-section {
+      margin-bottom: 3rem;
+    }
+    .doc-section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .doc-section-title span.num {
+      color: var(--brand-leaf-vibrant);
+      font-family: var(--font-mono);
+    }
+    .doc-text {
+      font-size: 1rem;
+      color: var(--text-main);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .doc-list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 1.5rem;
+    }
+    .doc-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.975rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    .doc-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--brand-leaf-vibrant);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0 2rem;
+      font-size: 0.9375rem;
+    }
+    .doc-table th, .doc-table td {
+      border: 1px solid var(--border-medium);
+      padding: 0.85rem 1.1rem;
+      text-align: left;
+    }
+    .doc-table th {
+      background-color: var(--bg-surface-container);
+      color: var(--brand-leaf-vibrant);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .doc-table tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (min-width: 640px) {
+      .step-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .step-card {
+      background-color: var(--bg-surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand-leaf-vibrant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+    .step-desc {
+      font-size: 0.9375rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+    .contact-box {
+      background-color: var(--bg-surface-container);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    @media print {
+      header, footer, .no-print {
+        display: none !important;
+      }
+      .doc-paper {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Sticky Top Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a href="/" class="brand-logo-link">
+          <img src="/assets/logos/logo-concept-1.jpg" alt="Sunfront Design Logo" style="height: 40px; width: 40px; object-fit: contain; border-radius: var(--radius-sm);">
+          <span>Sunfront Design</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main Navigation">
+          <a href="/#technology" class="nav-link">Technology</a>
+          <a href="/#anatomy" class="nav-link">Anatomy</a>
+          <a href="/#calculator" class="nav-link">Configurator</a>
+          <a href="/#pricing" class="nav-link">Pricing</a>
+          <a href="/documentation.html" class="nav-link active">Documentation</a>
+        </nav>
+
+        <div class="nav-actions">
+          <!-- Theme Switcher Expand on Hover -->
+          <div class="theme-selector" title="Switch Theme Variant">
+            <button class="theme-btn active" data-theme-set="forest-graphite" title="Forest & Graphite">🌲</button>
+            <button class="theme-btn" data-theme-set="earth-stone" title="Earth & Stone">🧱</button>
+            <button class="theme-btn" data-theme-set="moss-mist" title="Moss & Mist">🌿</button>
+            <button class="theme-btn" data-theme-set="dark" title="Dark Mode">🌙</button>
+          </div>
+
+          <a href="/" class="btn btn-secondary">
+            <span>← Back to Home</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container">
+      
+      <div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;" class="no-print">
+        <a href="/" style="color: var(--brand-leaf-vibrant); font-family: var(--font-mono); font-size: 0.875rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;">
+          ← Return to Main Page
+        </a>
+        <button onclick="window.print()" class="btn btn-secondary" style="padding: 0.4rem 0.85rem; font-size: 0.8rem;">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+
+      <article class="doc-paper">
+        <!-- Header Banner -->
+        <div class="doc-header-banner">
+          <div>
+            <div class="tech-chip">SUNFRONT DESIGN PRIVATE LIMITED</div>
+            <h1 class="doc-title">Planter Block Wall</h1>
+            <div class="doc-subtitle">With Automatic Water Irrigation System — Product Documentation</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="tech-chip" style="color: var(--brand-leaf-vibrant);">PATENT FILED</div>
+            <div style="font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.5rem; font-family: var(--font-mono);">
+              India App: 202631067759<br>
+              WIPO PCT: PCT/IB2026/58078
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Product Overview -->
+        <section class="doc-section">
+          <h2 class="doc-section-title"><span class="num">1.</span> Product Overview</h2>
+          <p class="doc-text">
+            The <strong>Planter Block Wall</strong> is a modular building block system in which the wall itself is the planter. Blocks have continuous vertical holes for rebar reinforcement and concrete grout filling, making the green wall structural and load-bearing, rather than lightweight plants clipped onto an existing non-structural wall.
+          </p>
+          <p class="doc-text">
+            An integrated irrigation and drainage system keeps the plants continuously watered with minimal maintenance or manual upkeep.
+          </p>
+        </section>
+
+        <!-- 2. Key Features -->
+        <section class="doc-section">
+          <h2 class="doc-section-title"><span class="num">2.</span> Key Features</h2>
+          <ul class="doc-list">
+            <li><strong>Integrated and load-bearing:</strong> Rebar reinforcement and concrete anchoring through continuous vertical holes.</li>
+            <li><strong>Automatic water irrigation and drainage:</strong> Plants stay fresh and healthy even when you are away for weeks.</li>
+            <li><strong>Modular:</strong> Built from two standard precision components, assembled in alternating interlocking layers.</li>
+            <li><strong>Saves floor space:</strong> Replaces bulky balcony plant pots and maximizes usable living area.</li>
+            <li><strong>Patent filed:</strong> India Application No. 202631067759 (Filing Date: 29 May 2026); International PCT/IB2026/58078 (Filing Date: 31 July 2026).</li>
+          </ul>
+        </section>
+
+        <!-- 3. Components -->
+        <section class="doc-section">
+          <h2 class="doc-section-title"><span class="num">3.</span> System Components</h2>
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Size</th>
+                <th>Purpose & Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Planter Block</strong></td>
+                <td><code>6" x 12" x 6"</code></td>
+                <td>Features a top depression for holding plants, a drain hole for excess water dripping into lower blocks, and continuous through holes for concrete mix and rebar.</td>
+              </tr>
+              <tr>
+                <td><strong>Prop</strong></td>
+                <td><code>6" x 2" x 6"</code></td>
+                <td>Supports the planter blocks at the ends of the wall to maintain stagger. Includes through holes for concrete mix and rebar.</td>
+              </tr>
+              <tr>
+                <td><strong>Other Parts</strong></td>
+                <td>Custom Fit</td>
+                <td>Plate, gutter, and top slab (included in complete mould set).</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Blueprint Technical Diagram -->
+        <section class="doc-section">
+          <h2 class="doc-section-title"><span class="num">4.</span> Technical Blueprint & Assembly Diagram</h2>
+          <div style="background-color: var(--bg-surface-low); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); padding: 1rem; text-align: center; margin-bottom: 1.5rem;">
+            <img src="/assets/anatomy-blueprint.png" alt="Patent Diagram - Planter Block Wall System" style="max-height: 480px; margin: 0 auto; object-fit: contain; border-radius: var(--radius-xs);">
+            <div style="font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.75rem; font-family: var(--font-mono);">
+              Figure 1: Patent Technical Schematic — Block Dimensions, Staggered Layer Assembly & Hydrostatic Flow Routing
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. How the Wall Is Built -->
+        <section class="doc-section">
+          <h2 class="doc-section-title"><span class="num">5.</span> How the Wall Is Built</h2>
+          <div class="step-grid">
+            <div class="step-card">
+              <div class="step-num">Step 1</div>
+              <div class="step-desc">Lay the odd layer of planter blocks end-to-end on prepared foundation mortar.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">Step 2</div>
+              <div class="step-desc">Lay the even layer, staggered over the first layer using end props for alignment.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">Step 3</div>
+              <div class="step-desc">Insert vertical steel rebar through continuous holes and pour high-density concrete mix for structural integrity.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">Step 4</div>
+              <div class="step-desc">Fit the water inlet pipe along the top slab, and place the gutter and drain pipe at the base.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Irrigation and Drainage -->
+        <section class="doc-section">
+          <h2 class="doc-section-title"><span class="num">6.</span> Irrigation and Drainage Mechanism</h2>
+          <p class="doc-text">
+            Water enters through an inlet pipe along the top slab of the wall and trickles down through internal channels into each block's planter depression.
+          </p>
+          <p class="doc-text">
+            Excess water leaves each block through its integrated bottom drain hole and drips naturally into the planter blocks below. At the base of the wall, a perimeter gutter collects remaining runoff and a drain pipe routes it away safely.
+          </p>
+        </section>
+
+        <!-- 7. Applications -->
+        <section class="doc-section">
+          <h2 class="doc-section-title"><span class="num">7.</span> Technical Applications</h2>
+          <ul class="doc-list">
+            <li>Balcony Railing & Parapet Walls</li>
+            <li>Vertical Green Gardens & Living Facades</li>
+            <li>Structural Brick Replacement</li>
+            <li>Urban Hardscaping & Retaining Walls</li>
+            <li>Property Boundary Walls & Compound Enclosures</li>
+            <li>Highway Noise Barriers & Public Park Landscaping</li>
+          </ul>
+        </section>
+
+        <!-- 8. Products and Pricing -->
+        <section class="doc-section">
+          <h2 class="doc-section-title"><span class="num">8.</span> Products and Pricing</h2>
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Rate</th>
+                <th>What is Included</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Turnkey Planter Wall System</strong></td>
+                <td><code>₹900 per sq.ft.</code></td>
+                <td>Planter blocks, rebar reinforcement, irrigation system, drainage, plants, and complete installation.</td>
+              </tr>
+              <tr>
+                <td><strong>Planter Blocks & Components</strong></td>
+                <td><code>₹180 per block</code></td>
+                <td>Bulk supply of blocks & props for builders, contractors, architects, and landscaping companies.</td>
+              </tr>
+              <tr>
+                <td><strong>Annual Maintenance Contract (AMC)</strong></td>
+                <td><code>₹75 per sq.ft. / yr</code></td>
+                <td>Irrigation maintenance, seasonal plant replacement, botanical pruning, and system servicing.</td>
+              </tr>
+              <tr>
+                <td><strong>Moulds for Planter Wall System</strong></td>
+                <td><code>₹15,500 per set</code></td>
+                <td>Precision moulds for planter block, prop, plate, gutter, and slab for local manufacturing.</td>
+              </tr>
+              <tr>
+                <td><strong>Patent Licence (if granted)</strong></td>
+                <td><code>₹50,000 / yr (India)<br>US$ 5,000 / yr (Intl)</code></td>
+                <td>Commercial license to manufacture and utilize the patented planter block wall design.</td>
+              </tr>
+              <tr>
+                <td><strong>Premium Add-ons</strong></td>
+                <td>On Request</td>
+                <td>Architectural lighting, premium plants, custom color finishes, automated smart irrigation.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 9. Contact -->
+        <section class="doc-section" style="margin-bottom: 0;">
+          <h2 class="doc-section-title"><span class="num">9.</span> Contact & Corporate Details</h2>
+          <div class="contact-box">
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-main);">Sunfront Design Private Limited</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem; font-style: italic;">"Closer to Nature, One Block at a Time."</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr; gap: 0.75rem; font-size: 0.9375rem;">
+              <div><strong>Founders:</strong> Priyanka Priya (B.Tech, CSE) & Rohit Ranjan (B.Tech, EEE)</div>
+              <div><strong>Address:</strong> Sobha Apartment, Boring Road, Patna, Bihar, India</div>
+              <div><strong>Email:</strong> <a href="mailto:sunfrontdesign.in@gmail.com" style="color: var(--brand-leaf-vibrant);">sunfrontdesign.in@gmail.com</a></div>
+              <div><strong>Phone:</strong> +91 7254944818</div>
+              <div><strong>Website:</strong> <a href="https://sunfrontdesign.in" target="_blank" style="color: var(--brand-leaf-vibrant);">sunfrontdesign.in</a></div>
+            </div>
+          </div>
+        </section>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border: none; padding: 0;">
+        <div>© 2026 Sunfront Design Private Limited. All Rights Reserved.</div>
+        <div class="tech-chip" style="background: rgba(255,255,255,0.06); color: var(--concrete-grey);">
+          PRODUCT DOCUMENTATION // REV 2.0
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

@@ -21,7 +21,7 @@
     <div class="container">
       <div class="nav-wrapper">
         <a href="#" class="brand-logo-link">
-          <img src="https://lh3.googleusercontent.com/aida/AEtjO1Wdvr42lki7UA6sCE5FHNvzpQ6UeFZVnJ8c0tPwW7BTqIqHTP1IWtcw9sUaCwUNq7BclR0bTyJkIKAMjJUQW7gBfTVeW2_VV6qIqh_-oOJrLnne4Qli0uyzbzvQpIMaKM-NorkJl5uPBXv07QGyMnh9RVeo-CweGGdAu5xYUYh7xr8LlTbfvUhlL6OaAJxNVzYUXdH7gv34_AEErnZp5ntMeZhNGTsVJkczYlOlns2yN6HYDpmNNd4fZ6o" alt="Sunfront Design Logo">
+          <img src="/assets/logos/logo-concept-1.jpg" alt="Sunfront Design Logo" style="height: 38px; width: 38px; object-fit: contain; border-radius: var(--radius-xs);">
           <span>Sunfront Design</span>
         </a>
 
@@ -31,7 +31,8 @@
           <a href="#anatomy" class="nav-link">Anatomy</a>
           <a href="#calculator" class="nav-link">Configurator</a>
           <a href="#gallery" class="nav-link">Applications</a>
-          <a href="#pricing" class="nav-link">Procurement</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="/documentation.html" class="nav-link">Documentation</a>
         </nav>
 
         <div class="nav-actions">
@@ -62,7 +63,8 @@
     <a href="#anatomy" class="mobile-nav-link">Anatomy of the Block</a>
     <a href="#calculator" class="mobile-nav-link">Wall Configurator</a>
     <a href="#gallery" class="mobile-nav-link">Applications</a>
-    <a href="#pricing" class="mobile-nav-link">Procurement Options</a>
+    <a href="#pricing" class="mobile-nav-link">Pricing</a>
+    <a href="/documentation.html" class="mobile-nav-link">Product Documentation</a>
     <button class="btn btn-primary btn-lg" id="mobileInquiryBtn" style="margin-top: 1rem;">Inquire Now</button>
   </div>
 
@@ -96,10 +98,10 @@
                 <span>Explore Specifications</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
-              <button class="btn btn-secondary btn-lg" id="heroDemoBtn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+              <a href="/documentation.html" class="btn btn-secondary btn-lg" id="heroDemoBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
                 <span>View Documentation</span>
-              </button>
+              </a>
             </div>
 
             <div class="hero-stats">
@@ -238,30 +240,47 @@
           </div>
 
           <div class="blueprint-wrapper" style="cursor: zoom-in;" id="blueprintTrigger">
-            <img src="https://lh3.googleusercontent.com/aida/AEtjO1Uqbea5dfaiPLLgSZkYUN50dTPniHWOA-hSwRARxICKVPGrbzEcuT3MzA3zToNcyEKUcM0SevcuN-ZNAGiXwTAd4YeKBAs-RsDTvupZ9jKUWttE_2SMRjTYxtMsGe0PTBZy_MrMd19H90Ny2U0CorlSkCwEqH6vCZcdwi94icwn9k6r1gO4VO2PlE8Xlz222eDwIpXNAFG2DcaP-1HNN8SZI5Qy4qT-7vBunAdCzDoIoyVFR6GkuAFG_AM" alt="Architectural diagram of Sunfront Design system" class="blueprint-img">
+            <img src="/assets/anatomy-blueprint.png" alt="Patent Diagram - Planter Block Wall System" class="blueprint-img">
 
             <!-- Interactive Hotspots -->
-            <div class="hotspot" style="top: 25%; left: 20%;">
+            <div class="hotspot" style="top: 65%; left: 45%;">
               1
               <div class="hotspot-tooltip">
-                <strong>1. Integrated & Load-Bearing:</strong> Continuous vertical cavity for 12mm-20mm rebar & high-density grout.
+                <strong>1. Load-bearing core:</strong> through holes for rebar and concrete.
               </div>
             </div>
 
-            <div class="hotspot" style="top: 35%; left: 52%;">
+            <div class="hotspot" style="top: 22%; left: 82%;">
               2
               <div class="hotspot-tooltip">
-                <strong>2. Automated Irrigation:</strong> Cascading gravity-fed fluid chambers providing root aeration.
+                <strong>2. Irrigation and drainage:</strong> inlet pipe, drain holes into lower blocks, gutter and drain pipe.
               </div>
             </div>
 
-            <div class="hotspot" style="top: 45%; left: 82%;">
+            <div class="hotspot" style="top: 36%; left: 10%;">
               3
               <div class="hotspot-tooltip">
-                <strong>3. Circular Lifecycle:</strong> Sustainable aggregate composition manufactured locally.
+                <strong>3. Plant depression:</strong> holds the plants.
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE THE WALL IN 3D -->
+    <section class="section-padding three-d-section" id="model3d">
+      <div class="container">
+        <div class="section-header">
+          <div class="tech-chip" style="margin-bottom: 1rem;">INTERACTIVE 3D MODEL</div>
+          <h2 class="section-title">Explore the Wall in 3D</h2>
+          <p class="section-desc">
+            Drag to rotate, scroll to zoom. Use the buttons to see the water flow and the rebar inside.
+          </p>
+        </div>
+
+        <div class="three-d-iframe-wrapper">
+          <iframe src="/planter-3d.html" class="three-d-iframe" title="Sunfront Planter Block Wall Interactive 3D Model" loading="lazy"></iframe>
         </div>
       </div>
     </section>
@@ -416,83 +435,175 @@
       </div>
     </section>
 
-    <!-- PROCUREMENT OPTIONS // PRICING -->
+    <!-- PRICING & REVENUE MODEL -->
     <section class="section-padding pricing-section" id="pricing">
       <div class="container">
         <div class="section-header">
-          <div class="tech-chip" style="margin-bottom: 1rem;">COMMERCIAL PACKAGES</div>
-          <h2 class="section-title">Procurement Options</h2>
+          <div class="tech-chip" style="margin-bottom: 1rem;">OFFICIAL REVENUE & PRICING MODEL</div>
+          <h2 class="section-title">Products & Pricing</h2>
           <p class="section-desc">
-            Scaled engineering solutions from residential landscape design to municipal infrastructure.
+            Direct pricing for Turnkey Planter Wall Systems, bulk modular block supply, annual maintenance contracts, and patent licensing rights.
           </p>
         </div>
 
         <div class="pricing-grid">
-          <!-- Starter -->
-          <div class="pricing-card">
-            <h3 class="pricing-title">Starter</h3>
-            <div class="font-display" style="font-size: 2rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem;">Residential</div>
-            <p class="pricing-desc">Ideal for garden boundaries, small retaining walls, and DIY landscaping projects.</p>
-            <ul class="pricing-features">
-              <li class="pricing-feature-item">
-                <span class="check-icon">✓</span>
-                Standard Grey Finish
-              </li>
-              <li class="pricing-feature-item">
-                <span class="check-icon">✓</span>
-                Basic Irrigation Kit
-              </li>
-              <li class="pricing-feature-item">
-                <span class="check-icon">✓</span>
-                Installation Guide & CAD Specs
-              </li>
-            </ul>
-            <button class="btn btn-secondary select-tier-btn" data-tier="Starter (Residential)">Request Quote</button>
-          </div>
-
-          <!-- Professional (Featured) -->
+          <!-- 1. Turnkey System (Primary Revenue / Featured) -->
           <div class="pricing-card featured">
-            <div class="featured-badge">MOST POPULAR</div>
-            <h3 class="pricing-title">Professional</h3>
-            <div class="font-display" style="font-size: 2rem; font-weight: 700; color: var(--brand-leaf-vibrant); margin-bottom: 0.75rem;">Commercial</div>
-            <p class="pricing-desc">Designed for landscape architects and commercial developers requiring structural certification.</p>
+            <div class="featured-badge">PRIMARY REVENUE</div>
+            <div class="pricing-category">Turnkey Planter Wall System</div>
+            <h3 class="pricing-title">Turnkey System</h3>
+            <div class="pricing-price-box">
+              <div class="pricing-price">
+                <span class="pricing-currency">₹</span>
+                <span class="pricing-amount">900</span>
+                <span class="pricing-unit">/ sq. ft.</span>
+              </div>
+              <div class="pricing-subtext">Complete supply, irrigation & installation</div>
+            </div>
+            <p class="pricing-desc">End-to-end turnkey solution including planter blocks, rebar structural reinforcement, automatic irrigation, drainage system, plants, and turnkey installation.</p>
             <ul class="pricing-features">
               <li class="pricing-feature-item">
                 <span class="check-icon">✓</span>
-                Custom Architectural Finishes
+                6" x 12" x 6" Modular Planter Blocks & End Props
               </li>
               <li class="pricing-feature-item">
                 <span class="check-icon">✓</span>
-                Automated Drip Integration
+                Automatic Water Irrigation & Gravity Drainage System
               </li>
               <li class="pricing-feature-item">
                 <span class="check-icon">✓</span>
-                Structural Engineering Docs & PE Stamp
+                Vertical Rebar Reinforcement & Concrete Anchoring
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Fresh Live Plant Supply & Botanical Planting
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Complete Professional On-Site Installation
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Load-Bearing Balcony Railing & Boundary Wall Certified
               </li>
             </ul>
-            <button class="btn btn-primary select-tier-btn" data-tier="Professional (Commercial)">Contact Sales</button>
+            <button class="btn btn-primary select-tier-btn" data-tier="Turnkey System (₹900/sq.ft.)">Enquire Now</button>
           </div>
 
-          <!-- Enterprise -->
+          <!-- 2. Block & Component Sales -->
           <div class="pricing-card">
-            <h3 class="pricing-title">Enterprise</h3>
-            <div class="font-display" style="font-size: 2rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem;">Municipal</div>
-            <p class="pricing-desc">Mass-scale infrastructure for highways, large-scale retaining, and public works.</p>
+            <div class="pricing-category">Bulk Supply (B2B & B2C)</div>
+            <h3 class="pricing-title">Block & Components</h3>
+            <div class="pricing-price-box">
+              <div class="pricing-price">
+                <span class="pricing-currency">₹</span>
+                <span class="pricing-amount">180</span>
+                <span class="pricing-unit">/ block</span>
+              </div>
+              <div class="pricing-subtext">Bulk rates for builders, architects & contractors</div>
+            </div>
+            <p class="pricing-desc">Bulk supply of modular planter blocks and end props for builders, contractors, architects, and landscaping companies.</p>
             <ul class="pricing-features">
               <li class="pricing-feature-item">
                 <span class="check-icon">✓</span>
-                High-Volume Tier Pricing
+                6" x 12" x 6" Modular Planter Blocks
               </li>
               <li class="pricing-feature-item">
                 <span class="check-icon">✓</span>
-                Custom Block Molding & Fly-Ash Mix
+                6" x 2" x 6" End Support Props
               </li>
               <li class="pricing-feature-item">
                 <span class="check-icon">✓</span>
-                On-site Engineering Consultation
+                Continuous Rebar & Concrete Through-Holes
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Integrated Inter-block Water Dripping & Drain Holes
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Mortarless Interlocking Modular Placement
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Direct Bulk Supply to Construction Sites
               </li>
             </ul>
-            <button class="btn btn-secondary select-tier-btn" data-tier="Enterprise (Municipal)">Partner Inquiries</button>
+            <button class="btn btn-secondary select-tier-btn" data-tier="Block & Component Sales (₹180/block)">Order Blocks</button>
+          </div>
+
+          <!-- 3. Annual Maintenance Contract (AMC) -->
+          <div class="pricing-card">
+            <div class="pricing-category">Recurring Service</div>
+            <h3 class="pricing-title">Annual Maintenance (AMC)</h3>
+            <div class="pricing-price-box">
+              <div class="pricing-price">
+                <span class="pricing-currency">₹</span>
+                <span class="pricing-amount">75</span>
+                <span class="pricing-unit">/ sq. ft. / yr</span>
+              </div>
+              <div class="pricing-subtext">Year-round green wall care & servicing</div>
+            </div>
+            <p class="pricing-desc">Recurring annual maintenance contract covering automatic irrigation servicing, plant replacement, pruning, and system upkeep.</p>
+            <ul class="pricing-features">
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Regular Automatic Irrigation System Servicing
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Seasonal Plant Replacement & Soil Media Care
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Professional Botanical Pruning & Trimming
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                System Leakage Inspection & Drainage Tuning
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Priority On-Call Field Technical Support
+              </li>
+              <li class="pricing-feature-item">
+                <span class="check-icon">✓</span>
+                Annual Structural & Hydraulic Health Audit
+              </li>
+            </ul>
+            <button class="btn btn-secondary select-tier-btn" data-tier="Annual Maintenance Contract (₹75/sq.ft./yr)">Get AMC Contract</button>
+          </div>
+        </div>
+
+        <!-- Additional B2B Products: Moulds & Patent Licensing -->
+        <div class="pricing-details-grid">
+          <div class="pricing-detail-card">
+            <div class="pricing-detail-icon">🏗️</div>
+            <div class="pricing-detail-title">Planter Wall Mould Set</div>
+            <div class="pricing-detail-desc">
+              <strong>₹15,500 / set</strong> — Includes precision moulds for Planter Block (6"x12"x6"), Prop (6"x2"x6"), Plate, Gutter, and Slab for local manufacturing.
+            </div>
+          </div>
+          <div class="pricing-detail-card">
+            <div class="pricing-detail-icon">📜</div>
+            <div class="pricing-detail-title">National Patent License</div>
+            <div class="pricing-detail-desc">
+              <strong>₹50,000 / Annum</strong> — License rights under Indian Patent Office App No. 202631067759 (Filing Date: 29th May 2026).
+            </div>
+          </div>
+          <div class="pricing-detail-card">
+            <div class="pricing-detail-icon">🌐</div>
+            <div class="pricing-detail-title">International Patent (WIPO)</div>
+            <div class="pricing-detail-desc">
+              <strong>US$ 5,000 / Annum</strong> — WIPO International Patent App No. PCT/IB2026/58078 (Filing Date: 31st July 2026).
+            </div>
+          </div>
+          <div class="pricing-detail-card">
+            <div class="pricing-detail-icon">✨</div>
+            <div class="pricing-detail-title">Premium System Add-Ons</div>
+            <div class="pricing-detail-desc">
+              Architectural Lighting • Premium Plants • Special Color Finishes • Automated Irrigation • Custom Wall Designs.
+            </div>
           </div>
         </div>
 
@@ -516,16 +627,22 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <h3>SUNFRONT DESIGN</h3>
+          <h3>SUNFRONT DESIGN PRIVATE LIMITED</h3>
           <p>
-            Pioneering the integration of robust civil engineering and automated landscape architecture. Patented, scalable infrastructure.
+            Pioneering the integration of robust civil engineering and automated landscape architecture. Patented, scalable green wall infrastructure.
+          </p>
+          <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--brand-leaf-vibrant); font-style: italic;">
+            "Closer to Nature, One Block at a Time."
+          </p>
+          <p style="margin-top: 0.5rem; font-size: 0.825rem; color: var(--text-muted);">
+            Founders: Priyanka Priya (B.Tech, CSE) & Rohit Ranjan (B.Tech, EEE)
           </p>
         </div>
 
         <div class="footer-col">
           <h4>Resources</h4>
           <ul class="footer-links">
-            <li><a href="#technology" class="footer-link">Sustainability Report</a></li>
+            <li><a href="#technology" class="footer-link">Sustainability & IP</a></li>
             <li><a href="#anatomy" class="footer-link">Technical Specifications</a></li>
             <li><a href="#calculator" class="footer-link">Wall Configurator</a></li>
             <li><a href="#gallery" class="footer-link">Application Gallery</a></li>
@@ -533,20 +650,28 @@
         </div>
 
         <div class="footer-col">
-          <h4>Partnerships</h4>
+          <h4>Patent & Licensing</h4>
           <ul class="footer-links">
-            <li><a href="#pricing" class="footer-link">Municipal Partners</a></li>
-            <li><a href="#pricing" class="footer-link">Architect Portal</a></li>
-            <li><a href="#" class="footer-link">Patents & IP</a></li>
+            <li><a href="#pricing" class="footer-link">Indian Patent: 202631067759</a></li>
+            <li><a href="#pricing" class="footer-link">WIPO PCT: PCT/IB2026/58078</a></li>
+            <li><a href="#pricing" class="footer-link">DPIIT Reg: DIPP259628</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Contact & Inquiries</h4>
           <ul class="footer-links">
-            <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--concrete-grey);">
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem; color: var(--concrete-grey); font-size: 0.875rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-top: 0.2rem; flex-shrink: 0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Sobha Apartment, Boring Road, Patna, Bihar</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--concrete-grey); font-size: 0.875rem; margin-top: 0.4rem;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              <span>info@sunfrontdesign.com</span>
+              <span>sunfrontdesign.in@gmail.com</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 0.5rem; color: var(--concrete-grey); font-size: 0.875rem; margin-top: 0.4rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>+91 7254944818</span>
             </li>
             <li>
               <button class="btn btn-accent" id="footerInquireBtn" style="margin-top: 0.75rem;">Request Info Kit</button>
@@ -556,9 +681,9 @@
       </div>
 
       <div class="footer-bottom">
-        <div>© 2026 Sunfront Design Systems. All Rights Reserved. Patented Infrastructure.</div>
+        <div>© 2026 Sunfront Design Private Limited. All Rights Reserved. Patent Application No. 202631067759 & PCT/IB2026/58078.</div>
         <div class="tech-chip" style="background: rgba(255,255,255,0.06); color: var(--concrete-grey); border-color: rgba(255,255,255,0.12);">
-          VERSION 2.4 // SCREEN 44D6
+          PATNA, BIHAR // DPIIT RECOGNIZED
         </div>
       </div>
     </div>
